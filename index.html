@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio | Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of a full-stack developer building fast, scalable and beautiful web applications." />
+  <meta name="theme-color" content="#060913" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portfolio | Full-Stack Developer" />
+  <meta property="og:description" content="Fast, scalable and beautifully crafted web applications." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Apply saved theme before paint to avoid a flash; skip the loader after the first visit -->
+  <script>
+    (function () {
+      var t = null, seen = null, root = document.documentElement;
+      try { t = localStorage.getItem("theme"); seen = sessionStorage.getItem("loaded"); } catch (e) {}
+      if (!t && window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches) t = "light";
+      if (t) root.dataset.theme = t;
+      if (seen || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) root.classList.add("no-loader");
+    })();
+  </script>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; } .loader { display: none !important; }</style></noscript>
+</head>
+<body>
+  <!-- Shared SVG gradients (kept out of the loader so they survive it being hidden) -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6366f1" /><stop offset=".5" stop-color="#8b5cf6" /><stop offset="1" stop-color="#06b6d4" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ===== Loader ===== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-panels"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="loader-content">
+      <div class="loader-mark">
+        <svg class="loader-ring" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="url(#ringGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="250 90" />
+        </svg>
+        <span class="loader-initials" data-bind="initials"></span>
+      </div>
+      <div class="loader-name" data-bind="name"></div>
+      <div class="loader-tag" data-bind="role"></div>
+      <div class="loader-track"><span id="loaderBar"></span></div>
+    </div>
+    <div class="loader-count"><span id="loaderCount">0</span>%</div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Background -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- ===== Floating pill navbar ===== -->
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <a href="#home" class="nav-logo" aria-label="Home">
+        <span data-bind="initials"></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle colour theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <a href="#contact" class="btn btn-primary btn-sm shine hire">Hire Me</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="burger"><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+      <canvas class="hyperspeed" id="hyperspeed" aria-hidden="true"></canvas>
+      <div class="hero-fade" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-avatar reveal">
+          <svg class="avatar-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="200 152" />
+          </svg>
+          <div class="avatar" id="avatar"></div>
+        </div>
+
+        <div class="badge reveal" id="availBadge">
+          <span class="ping"><span></span></span>
+          <span data-bind="availabilityText"></span>
+        </div>
+
+        <p class="hero-hello script reveal">Hi, I'm <span data-bind="firstName"></span>. <span class="wave">👋</span></p>
+        <h1 class="hero-title reveal" id="heroTitle"></h1>
+
+        <p class="hero-typed reveal">
+          <span class="typed" id="typed"></span><span class="caret"></span>
+        </p>
+
+        <p class="hero-tagline reveal" data-bind="heroTagline"></p>
+
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-primary shine">View My Work <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#" class="btn btn-shimmer" id="resumeBtn" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i> My Resume</a>
+          <a href="#contact" class="btn btn-ghost" id="talkBtn">Get In Touch</a>
+        </div>
+
+        <div class="hero-socials socials reveal" id="heroSocials"></div>
+        <p class="hero-hint reveal">Hold the mouse button to speed up</p>
+      </div>
+
+      <a href="#stats" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <!-- ===== Stats band ===== -->
+    <section class="stats-section" id="stats">
+      <div class="container">
+        <div class="stats" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Crossing tapes ===== -->
+    <section class="tapes" aria-label="Qualities and technologies">
+      <div class="tape tape-a"><div class="tape-mask"><div class="tape-track" id="tapeA"></div></div></div>
+      <div class="tape tape-b"><div class="tape-mask"><div class="tape-track" id="tapeB"></div></div></div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-user"></i> About me</span>
+          <h2>A glimpse into <span class="script gradient-text">my world</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-main">
+            <div class="about-text reveal" id="aboutText"></div>
+            <div class="about-card glass reveal">
+              <ul class="about-list" id="aboutList"></ul>
+              <a href="#contact" class="btn btn-primary btn-block shine">Let's work together <i class="fa-solid fa-paper-plane"></i></a>
+            </div>
+          </div>
+          <div class="tag-sphere reveal" id="tagSphere" aria-label="Technologies I use"></div>
+        </div>
+
+        <div class="edu reveal" id="education">
+          <h3 class="sub-title"><i class="fa-solid fa-user-graduate"></i> Education</h3>
+          <ul class="edu-list" id="eduList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-gears"></i> Skill ecosystem</span>
+          <h2>Deep <span class="gradient-text">technical expertise</span></h2>
+          <p>Each core skill connects to the tools I use with it in production.</p>
+        </div>
+
+        <div class="eco-tabs reveal" id="ecoTabs"></div>
+        <div class="eco reveal" id="eco"></div>
+
+        <div class="skill-groups" id="skillGroups"></div>
+
+        <div class="logo-grid reveal" id="logoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-hand-sparkles"></i> Why work with me</span>
+          <h2>Built for the <span class="gradient-text">real world</span></h2>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-business-time"></i> Experience</span>
+          <h2>Where I've <span class="script gradient-text">made an impact</span></h2>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="tl-line"><span class="tl-beam" id="tlBeam"></span></div>
+          <ol class="tl-list" id="tlList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="showcase" id="showcase">
+          <div class="showcase-head" id="showcaseHead">
+            <span class="eyebrow"><i class="fa-solid fa-diagram-project"></i> Featured work</span>
+            <h2>Projects that <span class="script gradient-text">ship</span></h2>
+            <p>See how I turn concepts into engaging digital experiences.</p>
+          </div>
+          <div class="device" id="device">
+            <div class="device-screen" id="deviceScreen"></div>
+          </div>
+        </div>
+
+        <div class="featured" id="featured"></div>
+
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-flask"></i> Side projects</span>
+            <h2>More things <span class="gradient-text">I've built</span></h2>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Gallery (3D dome) ===== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-images"></i> Showcase</span>
+          <h2>Visual <span class="gradient-text">gallery</span></h2>
+          <p>Drag to look around. Click a tile to open it.</p>
+        </div>
+      </div>
+      <div class="dome reveal" id="dome">
+        <div class="dome-stage"><div class="dome-sphere" id="domeSphere"></div></div>
+      </div>
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery preview" hidden>
+        <button class="icon-btn lightbox-close" id="lightboxClose" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+        <div class="lightbox-body" id="lightboxBody"></div>
+      </div>
+    </section>
+
+    <!-- ===== Achievements & profiles ===== -->
+    <section class="section" id="achievements">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-medal"></i> Achievements</span>
+          <h2>Milestones & <span class="gradient-text">recognition</span></h2>
+        </div>
+        <div class="ach-grid">
+          <ul class="ach-list" id="achList"></ul>
+          <div class="profiles glass reveal">
+            <h3 class="sub-title"><i class="fa-solid fa-code"></i> Coding profiles</h3>
+            <div class="profiles-row" id="profiles"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonials ===== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-comment-dots"></i> Testimonials</span>
+          <h2>Trusted by <span class="gradient-text">teams</span></h2>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Pricing ===== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><i class="fa-solid fa-tags"></i> Pricing</span>
+          <h2>Simple, <span class="gradient-text">transparent plans</span></h2>
+          <p>No surprises. Choose the engagement model that fits your team.</p>
+        </div>
+        <div class="pricing-grid" id="pricingGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card glass reveal">
+          <div class="contact-info">
+            <span class="eyebrow"><i class="fa-solid fa-envelope-open-text"></i> Contact</span>
+            <h2>Let's build something <span class="script gradient-text">amazing</span></h2>
+            <p>My inbox is always open. Whether you have a project, a role to fill or just want to say hello, I'll get back to you.</p>
+            <a class="contact-line" id="contactEmail" href="#">
+              <span class="contact-icon"><i class="fa-solid fa-envelope"></i></span>
+              <span data-bind="email"></span>
+            </a>
+            <div class="contact-line">
+              <span class="contact-icon"><i class="fa-solid fa-location-dot"></i></span>
+              <span data-bind="location"></span>
+            </div>
+            <div class="socials" id="contactSocials"></div>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="row">
+              <div class="field">
+                <i class="fa-solid fa-user field-icon"></i>
+                <input type="text" id="cf-name" name="name" placeholder=" " required />
+                <label for="cf-name">Your name</label>
+                <span class="focus-line"></span>
+              </div>
+              <div class="field">
+                <i class="fa-solid fa-at field-icon"></i>
+                <input type="email" id="cf-email" name="email" placeholder=" " required />
+                <label for="cf-email">Your email</label>
+                <span class="focus-line"></span>
+              </div>
+            </div>
+            <div class="field">
+              <i class="fa-solid fa-heading field-icon"></i>
+              <input type="text" id="cf-subject" name="subject" placeholder=" " required />
+              <label for="cf-subject">Subject</label>
+              <span class="focus-line"></span>
+            </div>
+            <div class="field">
+              <i class="fa-solid fa-message field-icon"></i>
+              <textarea id="cf-msg" name="message" rows="5" placeholder=" " required></textarea>
+              <label for="cf-msg">Your message</label>
+              <span class="focus-line"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block shine" id="sendBtn">
+              Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-cta reveal">
+        <h2>Ready to build something <span class="gradient-text">great?</span></h2>
+        <p>Let's talk about your next project. I'm currently taking on new clients.</p>
+        <a href="#contact" class="btn btn-primary shine">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-mark" data-bind="initials"></span>
+            <span class="logo-text" data-bind="name"></span>
+          </a>
+          <p class="footer-role" data-bind="role"></p>
+          <p class="footer-find">You can find me here ✌</p>
+          <div class="socials" id="footerSocials"></div>
+        </div>
+        <div>
+          <h4>Navigate</h4>
+          <ul class="footer-links" id="footerNav"></ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul class="footer-links" id="footerServices"></ul>
+        </div>
+        <div>
+          <h4>Stack</h4>
+          <ul class="footer-links" id="footerStack"></ul>
+        </div>
+      </div>
+
+      <svg class="big-name" id="bigName" viewBox="0 0 1000 140" aria-hidden="true">
+        <defs>
+          <linearGradient id="bigGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+            <stop offset="0" stop-color="#6366f1" /><stop offset=".35" stop-color="#8b5cf6" /><stop offset=".65" stop-color="#06b6d4" /><stop offset="1" stop-color="#10b981" />
+          </linearGradient>
+          <radialGradient id="bigMaskGrad" gradientUnits="userSpaceOnUse" r="160" cx="500" cy="70">
+            <stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#000" />
+          </radialGradient>
+          <mask id="bigMask"><rect width="1000" height="140" fill="url(#bigMaskGrad)" /></mask>
+        </defs>
+        <text class="big-base" x="500" y="105" text-anchor="middle"></text>
+        <text class="big-draw" x="500" y="105" text-anchor="middle"></text>
+        <text class="big-color" x="500" y="105" text-anchor="middle" mask="url(#bigMask)"></text>
+      </svg>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> <span data-bind="name"></span>. All rights reserved.</p>
+        <p>Made with <i class="fa-solid fa-heart"></i> and lots of coffee.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
